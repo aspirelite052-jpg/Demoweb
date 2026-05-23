@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-background font-body text-[15px] leading-relaxed text-primary antialiased sm:text-base;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading font-bold tracking-tight text-primary;
+  }
+}
+
+@layer components {
+  .container-industrial {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10;
+  }
+
+  .section-padding {
+    @apply py-20 md:py-24 lg:py-28;
+  }
+
+  .section-padding-sm {
+    @apply py-14 md:py-16;
+  }
+
+  .page-header {
+    @apply relative border-b border-steel-200 bg-surface py-14 md:py-20;
+  }
+
+  .page-header::before {
+    content: "";
+    @apply pointer-events-none absolute inset-0 bg-grid-industrial bg-grid-industrial opacity-60;
+  }
+
+  .section-eyebrow {
+    @apply mb-4 inline-flex items-center gap-3 font-heading text-[11px] font-bold uppercase tracking-[0.2em] text-accent;
+  }
+
+  .section-eyebrow::before {
+    content: "";
+    @apply block h-px w-8 bg-accent;
+  }
+
+  .section-heading {
+    @apply font-heading text-heading-lg font-bold text-primary md:text-display sm:text-[2rem];
+  }
+
+  .section-lead {
+    @apply mt-5 max-w-2xl text-base leading-relaxed text-muted md:text-lg;
+  }
+
+  .industrial-panel {
+    @apply border border-steel-200 bg-surface shadow-industrial;
+  }
+
+  .industrial-panel-accent {
+    @apply industrial-panel border-l-[3px] border-l-accent;
+  }
+
+  .industrial-divider {
+    @apply h-px w-full bg-steel-200;
+  }
+
+  .link-industrial {
+    @apply font-medium text-primary underline-offset-4 transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.55s ease-out both;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-in {
+      animation: none;
+    }
+  }
+
+  /* Mobile fixed CTA clearance */
+  .pb-mobile-cta {
+    @apply pb-24 lg:pb-0;
+  }
+}

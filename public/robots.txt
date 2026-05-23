@@ -1,0 +1,6 @@
+# https://jbezzina.store/robots.txt
+User-agent: *
+Allow: /
+
+Host: https://jbezzina.store
+Sitemap: https://jbezzina.store/sitemap.xml
